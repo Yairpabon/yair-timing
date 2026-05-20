@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Página no encontrada | Yair Timings</title>
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#00CFFF',
+                        dark: '#0E1525',
+                        card: '#141E33'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;600;700;800&display=swap');
+        body { font-family: 'Exo 2', sans-serif; }
+        h1, h2, h3 { font-family: 'Russo One', sans-serif; }
+        
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark text-gray-900 dark:text-white min-h-screen flex items-center justify-center">
+    <div class="max-w-lg w-full mx-4 text-center">
+        
+        <h1 class="text-[150px] leading-none font-black text-transparent bg-clip-text bg-gradient-to-r from-brand to-blue-500 mb-2">404</h1>
+        
+        
+        <h2 class="text-3xl font-black text-gray-800 dark:text-white mb-4">Página no encontrada</h2>
+        
+        <p class="text-gray-500 dark:text-gray-400 text-lg mb-8">
+            Lo sentimos, la página que buscas parece haber terminado la carrera antes de llegar a la meta.
+        </p>
+        
+        <!-- Botones de acción -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="inline-flex items-center justify-center gap-2 bg-brand text-black px-6 py-3 rounded-2xl font-black uppercase tracking-wide hover:bg-brand/80 transition">
+                <i class="fa-solid fa-house"></i>
+                Volver al inicio
+            </a>
+            <a href="javascript:history.back()" class="inline-flex items-center justify-center gap-2 bg-gray-200 dark:bg-card text-gray-700 dark:text-white px-6 py-3 rounded-2xl font-black uppercase tracking-wide hover:bg-gray-300 dark:hover:bg-gray-700 transition">
+                <i class="fa-solid fa-arrow-left"></i>
+                Página anterior
+            </a>
+        </div>
+        
+        <!-- Info adicional -->
+        <div class="mt-12 p-6 bg-white dark:bg-card rounded-3xl border border-gray-200 dark:border-gray-800">
+            <p class="text-sm text-gray-500 mb-2">
+                <i class="fa-solid fa-circle-info text-brand mr-2"></i>
+                ¿Buscas un evento específico?
+            </p>
+            <p class="text-gray-400 text-sm">
+                Intenta usar la barra de búsqueda o revisa el menú para encontrar lo que necesitas.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Tema toggle
+        document.getElementById('theme-toggle')?.addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('color-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>

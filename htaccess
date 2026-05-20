@@ -1,0 +1,61 @@
+# ========================================================
+# Yair Timings - Configuracion Apache
+# ========================================================
+
+# Forzar HTTPS (descomenta si ya tienes SSL)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Rewrite para URLs amigables
+RewriteEngine On
+
+# Si alguien accede a /resultados/XYZ, redirigir a /resultados.html?evento=XYZ
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^resultados/([^/]+)/?$ /resultados.html?evento=$1 [L,QSA]
+
+# Si alguien accede a /atleta/XYZ/ABC/DEF, redirigir a /atleta.html?evento=XYZ&distancia=ABC&dorsal=DEF
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^atleta/([^/]+)/([^/]+)/([^/]+)/?$ /atleta.html?evento=$1&distancia=$2&dorsal=$3 [L,QSA]
+
+# Si no existe archivo ni directorio, probar con .html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ /$1.html [L]
+
+# Tipos MIME
+AddType text/html .html
+AddType application/javascript .js
+AddType text/css .css
+AddType application/json .json
+
+# Cache para assets estaticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Headers de seguridad
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Pagina de error 404
+ErrorDocument 404 /404.html
